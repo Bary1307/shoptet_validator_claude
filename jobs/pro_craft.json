@@ -1,6 +1,6 @@
 {
   "job_version": 1,
-  "name": "pro_craft",
+  "name": "procraft_final",
   "source": {
     "type": "url",
     "url": "",
@@ -10,7 +10,7 @@
     }
   },
   "profile": {
-    "profile_name": "Pro-Craft",
+    "profile_name": "PROCRAFT_Final",
     "item_tag": "item",
     "fields": {
       "CODE": {
@@ -30,16 +30,25 @@
       },
       "PART_NUMBER": {
         "source": ""
+      },
+      "SHORT_DESCRIPTION": {
+        "source": "description"
       }
     },
     "price": {
       "mode": "direct",
-      "source": "price"
+      "source": "price",
+      "vat_mode": "gross",
+      "vat_percent": "21",
+      "standard_source": "price",
+      "standard_vat_mode": "gross",
+      "purchase_source": "wholesale-price",
+      "purchase_vat_mode": "net"
     },
     "currency": "CZK",
     "category": {
-      "mode": "direct",
-      "source": "category"
+      "mode": "fixed",
+      "fixed_value": "Nezařazeno"
     },
     "weight": {
       "mode": "direct",
@@ -49,7 +58,8 @@
       "mode": "direct",
       "source": "image",
       "max_images": null,
-      "add_description": true
+      "add_description": true,
+      "public_base_url": "https://TVUJ-ESHOP.cz/..."
     },
     "params": {
       "repeat_element": "parameter",
@@ -58,43 +68,10 @@
       "fname_field": "parameter-name",
       "fvalue_field": "parameter-value",
       "funit_field": "parameter-units",
-      "value_map": {
-        "kg": "ignore",
-        "V": "ignore",
-        "mm": "ignore",
-        "/min": "ignore",
-        "Hz": "ignore",
-        "W": "ignore",
-        "Ah": "ignore",
-        "bar": "ignore",
-        "cm": "ignore",
-        "m": "ignore",
-        "\"": "ignore",
-        "hod": "ignore",
-        "ot./min": "ignore",
-        "l/min": "ignore",
-        "°C": "ignore",
-        "m/s": "ignore",
-        "ot/min": "ignore",
-        "J": "ignore",
-        "Nm": "ignore",
-        "L": "ignore",
-        "l/h": "ignore",
-        "m/s2": "ignore",
-        "m/min": "ignore",
-        "lm": "ignore",
-        "(°)": "ignore",
-        "min⁻¹": "ignore",
-        "C": "ignore",
-        "min": "ignore",
-        "℃": "ignore",
-        "HP": "ignore",
-        "ks": "ignore",
-        "kW": "ignore",
-        "kg/h": "ignore"
-      },
+      "value_map": {},
       "marketing_target": "SHORT_DESCRIPTION",
-      "marketing_roles": {}
+      "marketing_roles": {},
+      "default_bucket": "technical"
     },
     "visibility_default": "visible",
     "videos": {
@@ -108,25 +85,28 @@
       "type_field": "parameter-units",
       "id_field": "parameter-name",
       "included_types": [
-        "Hz",
+        "dB(A)",
+        "V",
+        "kg",
         "/min",
         "mm",
+        "m/s2",
+        "Hz",
         "W",
         "Ah",
+        "m/s",
+        "bar",
         "\"",
         "m",
-        "bar",
+        "Nm",
         "l/h",
         "°C",
-        "m/s",
         "ot/min",
+        "m3/h",
         "min⁻¹",
         "J",
-        "Nm",
-        "m/s2",
-        "hod",
-        "ot./min",
-        "m/min"
+        "l/min",
+        "hod"
       ],
       "alt_types": [],
       "only_existing": false,
@@ -137,17 +117,21 @@
     "name_suffix": "",
     "description_format": {
       "enabled": true,
-      "paragraphs": true,
+      "paragraphs": false,
       "extract_packaging": true,
-      "headings": true,
+      "headings": false,
       "bold_numbers": true,
       "dedupe": true,
       "dedupe_level": 100
     },
     "name_cleanup": {
       "enabled": true,
-      "strip_after_semicolon": true,
-      "strip_own_code_parens": true
+      "strip_own_code_parens": true,
+      "strip_after": true,
+      "strip_after_delim": " | ",
+      "strip_parens_with_code": true,
+      "dedupe_codes": true,
+      "dedupe_words": true
     },
     "text_tools": {
       "enabled": true,
@@ -158,24 +142,352 @@
     },
     "price_adjust": {
       "enabled": false,
-      "source_mode": "net",
+      "source_mode": "gross",
       "discount_percent": 0.0,
       "vat_percent": "21"
     },
     "price_precision": "int",
     "availability": {
-      "enabled": false,
+      "enabled": true,
       "in_stock": "Skladem",
       "out_of_stock": "2-3 dny"
+    },
+    "measures": {
+      "WEIGHT": {
+        "mode": "tag",
+        "source": "weight",
+        "names": [],
+        "unit": "auto",
+        "as_param": false,
+        "label": "Hmotnost"
+      },
+      "WIDTH": {
+        "mode": "tag",
+        "source": "width",
+        "names": [],
+        "unit": "auto",
+        "as_param": true,
+        "label": "Šířka"
+      },
+      "HEIGHT": {
+        "mode": "tag",
+        "source": "height",
+        "names": [],
+        "unit": "auto",
+        "as_param": true,
+        "label": "Výška"
+      },
+      "DEPTH": {
+        "mode": "tag",
+        "source": "length",
+        "names": [],
+        "unit": "auto",
+        "as_param": true,
+        "label": "Délka"
+      }
     }
   },
   "selection": {
-    "mode": "all"
+    "mode": "all",
+    "category_filter": {
+      "source": "category",
+      "sep": "",
+      "excluded": [
+        [
+          "Brusné kotouče"
+        ],
+        [
+          "Brusné kotouče pro ostřičky"
+        ],
+        [
+          "Brusné pásy"
+        ],
+        [
+          "Brusné válce"
+        ],
+        [
+          "Brusné výseky"
+        ],
+        [
+          "Brzdy a bezpečnost"
+        ],
+        [
+          "Diamantové brusné kotouče"
+        ],
+        [
+          "Diamantový řezný kotouč Ceramic"
+        ],
+        [
+          "Diamantový řezný kotouč Ceramic PRO"
+        ],
+        [
+          "Diamantový řezný kotouč Deep Cut"
+        ],
+        [
+          "Diamantový řezný kotouč Edge Cut"
+        ],
+        [
+          "Diamantový řezný kotouč Segmented"
+        ],
+        [
+          "Diamantový řezný kotouč Turbo"
+        ],
+        [
+          "Dotykové máčené v nitrilu"
+        ],
+        [
+          "Dotykové máčené v polyuretanu"
+        ],
+        [
+          "Elektrokoloběžky"
+        ],
+        [
+          "Filtry"
+        ],
+        [
+          "Filtry pro vysokotlaké čističe"
+        ],
+        [
+          "Gola sady"
+        ],
+        [
+          "Hvězda"
+        ],
+        [
+          "Hvězda s výztuhou"
+        ],
+        [
+          "Hřídele"
+        ],
+        [
+          "Jednodílný žebřík"
+        ],
+        [
+          "Karburátory"
+        ],
+        [
+          "Kartáče"
+        ],
+        [
+          "Kotouče pilové SK dřevo"
+        ],
+        [
+          "Kožené"
+        ],
+        [
+          "Kruhový unášecí talíř (podložka)"
+        ],
+        [
+          "Kulatá zesílená"
+        ],
+        [
+          "Lamelové kotouče"
+        ],
+        [
+          "Magnety úhlové"
+        ],
+        [
+          "Mikiny"
+        ],
+        [
+          "Modré plachty 50g"
+        ],
+        [
+          "Motor a jeho části"
+        ],
+        [
+          "Motory"
+        ],
+        [
+          "Máčené v latexu"
+        ],
+        [
+          "Máčené v nitrilu"
+        ],
+        [
+          "Máčené v polyuretanu"
+        ],
+        [
+          "Nabíječky na mobil"
+        ],
+        [
+          "Nitrilové odolné proti proříznutí"
+        ],
+        [
+          "Náhradní díly ostatní"
+        ],
+        [
+          "Nástavce pro multifunkční oscilační brusku"
+        ],
+        [
+          "Ochranné brýle"
+        ],
+        [
+          "Ochranné kryty"
+        ],
+        [
+          "Ochranné štíty"
+        ],
+        [
+          "Odlučovače kondenzátu"
+        ],
+        [
+          "Odolné proti chladu"
+        ],
+        [
+          "Olejový systém a mazání"
+        ],
+        [
+          "Ozubená"
+        ],
+        [
+          "Ozubená s výztuhou"
+        ],
+        [
+          "Paddleboardy"
+        ],
+        [
+          "Palivové nádrže"
+        ],
+        [
+          "Palivový systém"
+        ],
+        [
+          "Pilové listy do přímočaré pily"
+        ],
+        [
+          "Pilové plátky do pily ocasky"
+        ],
+        [
+          "Plachty kulaté 120g"
+        ],
+        [
+          "Plošiny"
+        ],
+        [
+          "Podvodní skútry"
+        ],
+        [
+          "Polyuretanové odolné proti proříznutí"
+        ],
+        [
+          "Příslušenství pro elektrokoloběžky"
+        ],
+        [
+          "Příslušenství pro postřikovače"
+        ],
+        [
+          "Příslušenství pro vysavač"
+        ],
+        [
+          "Reduktory"
+        ],
+        [
+          "Rukojeti"
+        ],
+        [
+          "Rukojeti a tlumení vibrací"
+        ],
+        [
+          "Sada diamantových kotoučů"
+        ],
+        [
+          "Sady bitů"
+        ],
+        [
+          "Schůdky oboustranné"
+        ],
+        [
+          "Servisní sady"
+        ],
+        [
+          "Skládací žebříky"
+        ],
+        [
+          "Spirála"
+        ],
+        [
+          "Spirála s výztuhou"
+        ],
+        [
+          "Spojky"
+        ],
+        [
+          "Spojovací materiál a příslušenství"
+        ],
+        [
+          "Startovací lanko"
+        ],
+        [
+          "Startovací systém a zapalování"
+        ],
+        [
+          "Startéry"
+        ],
+        [
+          "Stříbrné plachty 200g"
+        ],
+        [
+          "Svařovací dráty CO2"
+        ],
+        [
+          "Svářečské"
+        ],
+        [
+          "Svíčky"
+        ],
+        [
+          "Tašky na nářadí"
+        ],
+        [
+          "Trysky pro vysokotlaké čističe"
+        ],
+        [
+          "Těsnění a gufera"
+        ],
+        [
+          "Vzduchové filtry"
+        ],
+        [
+          "Výfukový systém"
+        ],
+        [
+          "Zahradní máčené v nitrilu"
+        ],
+        [
+          "Zelené plachty 120g"
+        ],
+        [
+          "Zámky na kola a koloběžky"
+        ],
+        [
+          "Úpravné jednotky vzduchu"
+        ],
+        [
+          "Čepice"
+        ],
+        [
+          "Čtverec"
+        ],
+        [
+          "Čtverec s výztuhou"
+        ],
+        [
+          "Čtverec zesílená"
+        ],
+        [
+          "Řezné kotouče"
+        ],
+        [
+          "Žebříky a schůdky"
+        ]
+      ]
+    }
   },
   "overrides": {},
   "price_source": null,
   "output": {
-    "path": "feeds/pro_craft.xml"
+    "path": "feeds/procraft_final.xml"
   },
   "checks": {
     "max_drop_ratio": 0.3,
